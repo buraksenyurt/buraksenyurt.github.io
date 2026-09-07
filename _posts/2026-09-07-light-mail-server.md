@@ -22,7 +22,7 @@ Uzun zaman önce **Friday Night Programmer** laboratuvarında bir e-posta sunucu
 
 Pekala, bir e-posta sunucusu birçok standardı bünyesinde barındırır. Gelen postalar için IMAP *(Internet Message Access Protocol)*, POP3 *(Post Office Protocol 3)* gibi protokoller söz konusuyken, giden posta tarafında SMTP *(Simple Mail Transfer Protocol)* devreye girer. En başından beri bu protokollerin baz aldığı 25, 465, 587, 2525, 110, 143, 993 vb. portlar da söz konusudur.
 
-Bu çalışmadaki amacım gerçek anlamda kullanılabilir ve üretim *(production)* ortamına konabilecek bir e-posta sunucusu yazmak değil elbette. Entegrasyon testleri sırasında **SMTP** protokolünün temel bazı komutlarını `HELO/EHLO, MAIL FROM, RCPT TO, DATA, QUIT` taklit eden, gelen mesajları diske yazan ve gerektiğinde belirli senaryolarda hata da dönebilen hafif *(lightweight)* bir sahte *(mock)* sunucu işimi görüyor. *(Hata dönmesi sunucudan istenen cevap alınamadığında sistemin kalan kısmının nasıl davranış göstereceğini anlamak açısından da önemli olabilir)* Böylece test ortamında gerçek bir **SMTP** sağlayıcısına bağımlı kalmadan, e-posta gönderim akışının uçtan uca doğru çalıştığını doğrulayabiliyordum.
+Bu çalışmadaki amacım gerçek anlamda kullanılabilir ve üretim *(production)* ortamına konabilecek bir e-posta sunucusu yazmak değil elbette. Entegrasyon testleri sırasında **SMTP** protokolünün temel bazı komutlarını `HELO/EHLO, MAIL FROM, RCPT TO, DATA, QUIT` taklit eden, gelen mesajları diske yazan ve gerektiğinde belirli senaryolarda hata da dönebilen hafif *(lightweight)* bir sahte *(fake)* sunucu işimi görüyor. *(Hata dönmesi sunucudan istenen cevap alınamadığında sistemin kalan kısmının nasıl davranış göstereceğini anlamak açısından da önemli olabilir)* Böylece test ortamında gerçek bir **SMTP** sağlayıcısına bağımlı kalmadan, e-posta gönderim akışının uçtan uca doğru çalıştığını doğrulayabiliyordum.
 
 > Tabii ki tam teşekküllü bir SMTP sunucusu yazmayı da düşünebiliriz. Bu durumda protokolün `rfc5321` standardına uygun olarak tüm komutları ve hata durumlarını ele almamız gerekecektir. Bakınız [RFC 5321](https://datatracker.ietf.org/doc/html/rfc5321). Bizim demomuzda çok basit birkaç komutu ele alıyoruz.
 
@@ -387,7 +387,7 @@ static void SendEmail(string to, string body, bool isHtml)
 
 ![Docker Container Running](/assets/images/2026/LightMailSrv_01.png)
 
-O zamanlar benim için keyifli bir çalışma olmuştu. Yaklaşık bir sene sonrasında şöyle bir geriye dönüp bakınca yazı haline getirmenin iyi olacağına karar verdim. Umarım sizler için de faydalı bir yazı olmuştur. Böylece geldik bir maceranın daha sonuna. Tekrardan görüşünceye dek hepinize mutlu günler dilerim.
+O zamanlar benim için keyifli bir çalışma olmuştu. Yaklaşık bir sene sonrasında şöyle bir geriye dönüp bakınca yazı haline getirmenin iyi olacağına karar verdim. Umarım sizler için de faydalı bir pratik olur. Böylece geldik bir maceramızın daha sonuna. Tekrardan görüşünceye dek hepinize mutlu günler dilerim.
 
 - Github Kaynağı: [https://github.com/buraksenyurt/friday-night-programmer/tree/main/src/light_mail_server](https://github.com/buraksenyurt/friday-night-programmer/tree/main/src/light_mail_server)
 - [Orijinal Kaynak](https://www.buraksenyurt.com/post/testler-icin-bir-mail-sunucusu-yazmak)
